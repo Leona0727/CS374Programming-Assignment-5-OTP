@@ -1,8 +1,7 @@
 #include "common.h"
 
 int main(int argc, char *argv[]) {
-    if ( argc != 2)
-    {
+    if ( argc != 2) {
         fprintf ( stderr, "Usage: dec_server listening_port\n");
         return 1;
     }
