@@ -1,41 +1,40 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
+#include <errno.h>
+#include <limits.h>
 
-int main(int argc, char *argv[])
-{
-    // Check if the user entered the key length
-    if (argc != 2)
-    {
-        fprintf(stderr, "Usage: keygen keylength\n");
+int main(int argc, char *argv[]) {
+    // Check the command line arguments
+    if  (argc != 2){
+        fprintf (stderr, "Usage: keygen keylength\n");
         return 1;
     }
 
-    // Get the length from the command line
-    int length = atoi(argv[1]);
+    // Convert the argument into an integer
+    char  *end;
+    errno = 0;
+    long length = strtol ( argv[1], &end, 10);
 
-    if (length <= 0)
-    {
+    if (errno != 0 || *end != '\0' || length <= 0 || length > INT_MAX) {
         fprintf(stderr, "Error: invalid key length\n");
         return 1;
     }
 
-    // These are the 27 characters allowed in the assignment
+    // Characters allowed in this assignment
     char letters[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ ";
 
     // Start the random number generator
     srand(time(NULL));
 
-    // Generate the random key
-    for (int i = 0; i < length; i++)
-    {
+    // Generate the key
+    for (long i = 0; i < length; i++) {
         int randomNum = rand() % 27;
-
-        printf("%c", letters[randomNum]);
+        printf ("%c", letters[randomNum]);
     }
 
-    // Print a newline at the end
-    printf("\n");
+    // Add a newline at the end
+    printf ("\n");
 
     return 0;
 }
