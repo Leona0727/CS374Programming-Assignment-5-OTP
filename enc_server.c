@@ -1,10 +1,10 @@
 #include "common.h"
 
-int main(int argc, char *argv[])
+int main( int argc, char *argv[])
 {
-    if (argc != 2)
+    if ( argc != 2)
     {
-        fprintf(stderr, "Usage: enc_server listening_port\n");
+        fprintf (stderr, "Usage: enc_server listening_port\n");
         return 1;
     }
 
